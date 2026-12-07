@@ -20,28 +20,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # One-time copy of the page and its real photos/videos into this repo,
-      # so the site no longer depends on the original host.
-      - name: Vendor site files (only missing ones)
+      # One-time: copy the project's real renders and films into this repo
+      # (skipped once the files exist), so the site depends on nothing else.
+      - name: Vendor media (only missing files)
         run: |
           set -e
-          SRC=https://khiimori-vista.higgsfield.app
-          mkdir -p site/assets/g
-          [ -f site/index.html ] || curl -fsSL "$SRC/" -o site/index.html
-          for f in three.min.js aer-dusk.jpg aerial-night.jpg descent.mp4 descent-poster.jpg film.mp4 film-poster.jpg tower.jpg \
-                   plan-1.jpg plan-2.jpg plan-3.jpg plan-4.jpg \
-                   g/aerial-day.jpg g/towers-sunset.jpg g/towers-night.jpg g/gate-1.jpg g/playground.jpg g/yard-rainbow.jpg \
-                   g/cblock.jpg g/int-living-1.jpg g/int-kitchen-1.jpg g/int-bed-1.jpg; do
-            [ -f "site/assets/$f" ] || curl -fsSL "$SRC/assets/$f" -o "site/assets/$f"
-          done
-          # project pages live under /khiimori-vista/, so use relative asset paths
-          sed -i 's#"/assets/#"assets/#g; s#(/assets/#(assets/#g; s#`/assets/#`assets/#g; s#=/assets/#=assets/#g' site/index.html
-          sed -i "s#'/assets/#'assets/#g" site/index.html
-          touch site/.nojekyll
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git add site
-          git diff --cached --quiet || (git commit -m "Vendor site files" && git push)
+          A=site/assets; mkdir -p $A/g /tmp/src
+          need=0; [ -f $A/film.mp4 ] && [ -f $A/descent.mp4 ] && [ -f $A/g/int-bed-1.jpg ] || need=1
+          if [ $need = 1 ]; then
+            sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg imagemagick >/dev/null
+            K=https://www.khiimorivista.mn/assets
+            for f in aer-dusk aerial-night-same aerial-day towers-sunset towers-night gate-1 playground yard-rainbow cblock int-living-1 int-kitchen-1 int-bed-1 plan-1 plan-2 plan-3 plan-4 poster; do
+              curl -fsSL "$K/$f.jpg" -o /tmp/src/$f.jpg
+            done
+            curl -fsSL "$K/hero.mp4" -o /tmp/src/hero.mp4
+            curl -fsSL "https://d8j0ntlcm91z4.cloudfront.net/user_3FQF5OEjWUL4pdeGDg3l8I0HJnW/hf_20261207_062339_84471a35-55d5-4599-9a29-598d61ba2c80.mp4" -o /tmp/src/descent.mp4
+            curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o $A/three.min.js
+            convert /tmp/src/aer-dusk.jpg -resize '2000x>' -quality 80 -interlace Plane $A/aer-dusk.jpg
+            convert /tmp/src/aerial-night-same.jpg -resize '2000x>' -quality 80 -interlace Plane $A/aerial-night.jpg
+            for f in aerial-day towers-sunset towers-night gate-1 playground yard-rainbow cblock int-living-1 int-kitchen-1 int-bed-1; do
+              convert /tmp/src/$f.jpg -resize '1600x>' -quality 76 -interlace Plane $A/g/$f.jpg
+            done
+            for n in 1 2 3 4; do convert /tmp/src/plan-$n.jpg -quality 85 $A/plan-$n.jpg; done
+            convert /tmp/src/poster.jpg -crop 420x800+560+180 +repage -quality 84 $A/tower.jpg
+            ffmpeg -v error -y -i /tmp/src/descent.mp4 -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -vf scale=1600:-2 $A/descent.mp4
+            ffmpeg -v error -y -i $A/descent.mp4 -frames:v 1 -q:v 4 $A/descent-poster.jpg
+            ffmpeg -v error -y -i /tmp/src/hero.mp4 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -vf scale=1280:-2 -c:a aac -b:a 96k -movflags +faststart $A/film.mp4
+            ffmpeg -v error -y -ss 9 -i $A/film.mp4 -frames:v 1 -q:v 4 $A/film-poster.jpg
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add site
+            git commit -m "Vendor project renders and films"
+            git push
+          fi
+          du -sh site
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

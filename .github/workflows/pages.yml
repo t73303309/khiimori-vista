@@ -1,0 +1,59 @@
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # One-time copy of the page and its real photos/videos into this repo,
+      # so the site no longer depends on the original host.
+      - name: Vendor site files (only missing ones)
+        run: |
+          set -e
+          SRC=https://khiimori-vista.higgsfield.app
+          mkdir -p site/assets/g
+          [ -f site/index.html ] || curl -fsSL "$SRC/" -o site/index.html
+          for f in three.min.js aer-dusk.jpg aerial-night.jpg descent.mp4 descent-poster.jpg film.mp4 film-poster.jpg tower.jpg \
+                   plan-1.jpg plan-2.jpg plan-3.jpg plan-4.jpg \
+                   g/aerial-day.jpg g/towers-sunset.jpg g/towers-night.jpg g/gate-1.jpg g/playground.jpg g/yard-rainbow.jpg \
+                   g/cblock.jpg g/int-living-1.jpg g/int-kitchen-1.jpg g/int-bed-1.jpg; do
+            [ -f "site/assets/$f" ] || curl -fsSL "$SRC/assets/$f" -o "site/assets/$f"
+          done
+          # project pages live under /khiimori-vista/, so use relative asset paths
+          sed -i 's#"/assets/#"assets/#g; s#(/assets/#(assets/#g; s#`/assets/#`assets/#g; s#=/assets/#=assets/#g' site/index.html
+          sed -i "s#'/assets/#'assets/#g" site/index.html
+          touch site/.nojekyll
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add site
+          git diff --cached --quiet || (git commit -m "Vendor site files" && git push)
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Хийморь Виста</title>
 <meta name="description" content="Хийморь Виста — Хан-Уул дүүрэг, Туул голын эрэг дээрх 531 айлын, 4 блоктой орон сууцны хотхон. Байр сонгох, зээлийн тооцоо, барилгын явц.">
+<link rel="canonical" href="https://vista.hotlist.mn/">
+<meta name="theme-color" content="#0e2224">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vista.hotlist.mn/">
+<meta property="og:title" content="Хийморь Виста — байр сонгох, зээлийн тооцоо, үзлэг товлох">
+<meta property="og:description" content="Хан-Уул, Туул голын эрэг дээрх 531 айлын хотхон. План, сарын төлбөрийн тооцоо, барилгын явц нэг дор.">
+<meta property="og:image" content="https://vista.hotlist.mn/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="mn_MN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2224'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='%23b9d3c9' stroke-width='4'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ApartmentComplex","name":"Хийморь Виста","url":"https://vista.hotlist.mn/","image":"https://vista.hotlist.mn/assets/og.jpg","numberOfAccommodationUnits":531,"address":{"@type":"PostalAddress","addressLocality":"Улаанбаатар","addressRegion":"Хан-Уул дүүрэг, 20-р хороо","addressCountry":"MN"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -64,6 +76,30 @@ button,input,select{font:inherit}
 .tower rect.f.on{fill:#0e2224bb;stroke:#fff;stroke-width:1.5}
 .tower text{font:700 11px Montserrat,sans-serif;fill:#fff;pointer-events:none}
 .unit img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#f4f3ef;border-radius:10px;mix-blend-mode:multiply}
+.ud{position:fixed;inset:0;z-index:65;background:#0b1b1cb8;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+.ud.on{opacity:1;pointer-events:auto}
+.udc{position:relative;width:min(1080px,100%);max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);overflow:auto;background:var(--bg);border-radius:28px;padding:clamp(18px,3vw,32px);transform:translateY(18px) scale(.98);transition:transform .4s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+.ud.on .udc{transform:none}
+.udx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#0e22240f;font-size:22px;cursor:pointer;z-index:2}
+.udg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.udp{margin:0;background:#fff;border-radius:20px;padding:12px;cursor:zoom-in}
+.udp img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain}
+.udp figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+.udi h3{font-size:clamp(24px,2.6vw,32px);margin:10px 0 14px}
+.udk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.udk div{background:#fff;border-radius:14px;padding:10px 12px}.udk b{display:block;font-size:clamp(14px,1.6vw,18px);white-space:nowrap}.udk span{font-size:12px;color:var(--mute)}
+.udr{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:14px}
+.udr li{display:flex;gap:8px;align-items:center}.udr li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--brand);flex:none}
+.udf{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;font-weight:600}
+.udf select{min-height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font-weight:700}
+.udl{background:var(--brand);color:#fff;border-radius:20px;padding:16px 18px 10px;margin-bottom:14px}
+.udl .field{margin-bottom:10px}.udl .presets button{border-color:#ffffff40;color:#fff}
+.udl .presets button[aria-pressed=true]{background:#fff;color:var(--brand);border-color:#fff}
+.udm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.udm span{font-size:13px;opacity:.8;width:100%}.udm b{font:900 clamp(28px,3.4vw,38px)/1 Montserrat,sans-serif;white-space:nowrap}.udm small{opacity:.75;font-size:13px}
+.udi .row{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:800px){.udg{grid-template-columns:minmax(0,1fr)}.udp{max-width:420px;margin:0 auto}.udc{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.ud,.udc{transition:none}}
 .lb{position:fixed;inset:0;z-index:70;background:#0b1b1cf0;display:none;place-items:center;padding:20px}
 .lb.on{display:grid}
 .lb img{max-width:min(1400px,94vw);max-height:82vh;border-radius:10px;object-fit:contain;background:#fff}
@@ -73,6 +109,11 @@ button,input,select{font:inherit}
 .media{position:absolute;inset:-5%;transform-origin:50% 55%;will-change:transform}
 .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #imNight{opacity:0}
+.media .lay{position:absolute;inset:0;will-change:transform,opacity,filter;transform-origin:50% 48%}
+#gb{opacity:0}
+#imB{filter:sepia(.32) saturate(1.3) brightness(.96) hue-rotate(-10deg) contrast(1.04)}
+.sun{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;background:radial-gradient(55% 42% at 82% 6%,#ffb36acc,#ff8a4a33 45%,transparent 70%),linear-gradient(180deg,#ff9b5c40,transparent 42%)}
+.stars{position:absolute;inset:0 0 62% 0;opacity:0;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);background-image:radial-gradient(1.4px 1.4px at 8% 22%,#fff,transparent),radial-gradient(1px 1px at 17% 61%,#fff,transparent),radial-gradient(1.6px 1.6px at 29% 14%,#fff,transparent),radial-gradient(1px 1px at 38% 44%,#fff,transparent),radial-gradient(1.3px 1.3px at 47% 9%,#fff,transparent),radial-gradient(1px 1px at 58% 33%,#fff,transparent),radial-gradient(1.5px 1.5px at 66% 18%,#fff,transparent),radial-gradient(1px 1px at 74% 52%,#fff,transparent),radial-gradient(1.3px 1.3px at 86% 27%,#fff,transparent),radial-gradient(1px 1px at 93% 8%,#fff,transparent)}
 #film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity 1.2s ease}
 #film.gone{opacity:0;pointer-events:none}
 .shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,#0b1b1cdd 0%,#0b1b1c66 32%,#0b1b1c00 58%),linear-gradient(90deg,#0b1b1c99 0%,#0b1b1c00 50%)}
@@ -409,6 +450,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </div>
 
 <canvas id="rib" aria-hidden="true"></canvas>
+<div class="ud" id="ud" role="dialog" aria-modal="true" aria-labelledby="udT">
+  <div class="udc">
+    <button type="button" class="udx" id="udX" aria-label="Хаах">×</button>
+    <div class="udg">
+      <figure class="udp"><img id="udI" alt=""><figcaption>Дээр нь дарж томоор харна</figcaption></figure>
+      <div class="udi">
+        <span class="tag" id="udTag"></span>
+        <h3 id="udT"></h3>
+        <div class="udk" id="udK"></div>
+        <ul class="udr" id="udR"></ul>
+        <div class="udf"><label for="udFl">Давхар</label><select id="udFl"></select></div>
+        <div class="udl">
+          <div class="udm"><span>Сарын төлбөр (жишээ)</span><b id="udMo">—</b><small id="udSum"></small></div>
+          <div class="field"><label for="udDown">Урьдчилгаа <output id="udDownO"></output></label><input type="range" id="udDown" min="10" max="70" step="5" value="30"></div>
+          <div class="field"><label for="udTerm">Хугацаа <output id="udTermO"></output></label><input type="range" id="udTerm" min="5" max="30" step="1" value="20"></div>
+          <div class="presets" id="udRate" role="group" aria-label="Жилийн хүү"><button type="button" data-r="6" aria-pressed="true">Хөнгөлөлттэй 6%</button><button type="button" data-r="12" aria-pressed="false">12%</button><button type="button" data-r="17" aria-pressed="false">Арилжааны 17%</button></div>
+        </div>
+        <div class="row"><a class="btn lime" href="#book" id="udBook">Үнэ, сул эсэхийг асуух</a><a class="btn line" href="#loan" id="udLoan">Дэлгэрэнгүй тооцоо</a><button type="button" class="btn line" id="udCopy">Мэдээлэл хуулах</button></div>
+        <p class="note">Үнэ 1 м² = <span id="udPpm"></span> жишээ үнээр. Өрөө тус бүрийн талбай, бодит үнийг борлуулалтын албанаас баталгаажуулна.</p>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Зураг томоор"><button type="button" class="lbx" id="lbX" aria-label="Хаах">×</button><img id="lbI" alt=""><p id="lbC"></p></div>
 <div class="nudge" id="nudge" role="dialog" aria-label="Үнийн мэдээлэл">
   <button type="button" class="nx" id="nudgeX" aria-label="Хаах">×</button>
@@ -427,8 +491,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="hero" id="top">
   <div class="stage" id="stage">
     <div class="media" id="media">
-      <img id="imDay" src="assets/aer-dusk.jpg" alt="Хийморь Виста хотхон, Туул голын эрэг дээрээс агаараас харагдах байдал" fetchpriority="high">
-      <img id="imNight" src="assets/aerial-night.jpg" alt="" aria-hidden="true" loading="lazy">
+      <div class="lay" id="ga"><img id="imDay" src="assets/aer-dusk.jpg" alt="Хийморь Виста хотхон, Туул голын эрэг дээрээс агаараас харагдах байдал" fetchpriority="high"></div>
+      <div class="lay" id="gb">
+        <img id="imB" src="assets/g/aerial-day.jpg" alt="" aria-hidden="true" decoding="async">
+        <img id="imNight" src="assets/aerial-night.jpg" alt="Хийморь Виста шөнийн гэрэлтүүлэгтэй" decoding="async">
+        <div class="sun" id="sun" aria-hidden="true"></div>
+        <div class="stars" id="stars" aria-hidden="true"></div>
+      </div>
     </div>
     <video id="film" muted playsinline preload="auto" poster="assets/descent-poster.jpg"><source src="assets/descent.mp4" type="video/mp4"></video>
     <div class="shade" aria-hidden="true"></div>
@@ -719,16 +788,14 @@ function drawUnits() {
     <div class="nums"><b>${u.area} м²</b><span>≈ ${mln(u.area * ppmVal())}</span></div></button>`; }).join('');
   $$('#unitList .unit').forEach(b => b.onclick = () => {
     const u = list.find(x => `${tower}-${x.k}` === b.dataset.id);
-    const again = chosen && chosen.id === b.dataset.id && chosen.floor === floor;
-    chosen = { id: b.dataset.id, floor, ...u }; showSel(); drawUnits();
-    if (again) openLb(u.img, `${tower} блок · ${u.k} загвар · 3 өрөө · ${u.area} м²`);
+    chosen = { id: b.dataset.id, floor, ...u }; showSel(); drawUnits(); openUd(u);
   });
 }
 function showSel() {
   if (!chosen) { $('#sel').hidden = true; return; }
   $('#sel').hidden = false;
   $('#selT').textContent = `${chosen.id.replace('-', ' блок · ')} загвар · ${chosen.floor} давхар · ${chosen.area} м²`;
-  $('#selS').textContent = `Жишээ үнээр ≈ ${fmt(chosen.area * ppmVal())} · Дахин дарвал төлөвлөлт томоор`;
+  $('#selS').textContent = `Жишээ үнээр ≈ ${fmt(chosen.area * ppmVal())} · Дэлгэрэнгүйг харахын тулд төлөвлөлт дээр дарна уу`;
 }
 $('#elev').addEventListener('click', e => { const f = e.target.dataset && e.target.dataset.f; if (f) { floor = +f; drawElev(); drawUnits(); } });
 $('#elev').addEventListener('keydown', e => { const f = e.target.dataset && e.target.dataset.f; if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); floor = +f; drawElev(); drawUnits(); } });
@@ -772,6 +839,47 @@ $$('.modes button').forEach(b => b.onclick = () => { mode = b.dataset.m; $$('.mo
 $('#toLoan').onclick = () => { if (chosen) { area = chosen.area; $$('#areaP button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.a === area)); calc(); } };
 $('#toBook').onclick = () => { if (!user) setTimeout(() => openAuth(), 50); if (chosen) { $('#ftype').selectedIndex = 1; $('#funit').selectedIndex = 1 + AREAS.findIndex(u => u.area === chosen.area); } };
 drawElev(); drawUnits(); calc();
+
+/* ---------- unit detail: plan, rooms, mini loan ---------- */
+const ROOMS = ['Зочны өрөө, гал тогоо', '2 унтлагын өрөө', '2 ариун цэврийн өрөө', 'Тагт', 'Хонгил, шүүгээ', 'Цонх 2 талдаа'];
+let udU = null, udRate = 6;
+const ud = $('#ud');
+for (let f = FLOORS[0]; f <= FLOORS[1]; f++) $('#udFl').insertAdjacentHTML('beforeend', `<option value="${f}">${f} давхар</option>`);
+function openUd(u) {
+  udU = u; lastFocus = document.activeElement;
+  $('#udI').src = u.img; $('#udI').alt = `${u.k} загварын төлөвлөлт, ${u.area} м²`;
+  $('#udTag').textContent = `${tower} блок · ${u.k} загвар`;
+  $('#udT').textContent = `3 өрөө · ${u.area} м²`;
+  $('#udFl').value = floor;
+  $('#udR').innerHTML = ROOMS.slice(0, 4).map(r => `<li>${r}</li>`).join('');
+  udCalc(); ud.classList.add('on'); document.body.classList.add('locked'); setTimeout(() => $('#udX').focus(), 60);
+}
+function closeUd() { ud.classList.remove('on'); if (!gated) document.body.classList.remove('locked'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+function udCalc() {
+  if (!udU) return;
+  const price = udU.area * ppmVal(), dp = +$('#udDown').value / 100, yrs = +$('#udTerm').value;
+  const P0 = price * (1 - dp), r = udRate / 1200, n = yrs * 12, mo = r ? P0 * r / (1 - Math.pow(1 + r, -n)) : P0 / n;
+  $('#udK').innerHTML = [[mln(price), 'Байрны үнэ'], [mln(price * dp), 'Урьдчилгаа'], [floor + '', 'Давхар']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
+  $('#udMo').textContent = fmt(mo);
+  $('#udSum').textContent = `${udRate}% · ${yrs} жил · зээл ${mln(P0)}`;
+  $('#udDownO').textContent = `${$('#udDown').value}%`; $('#udTermO').textContent = `${yrs} жил`;
+  $('#udPpm').textContent = mln(ppmVal());
+}
+['#udDown', '#udTerm'].forEach(id => $(id).addEventListener('input', udCalc));
+$$('#udRate button').forEach(b => b.onclick = () => { udRate = +b.dataset.r; $$('#udRate button').forEach(x => x.setAttribute('aria-pressed', x === b)); udCalc(); });
+$('#udFl').onchange = () => { floor = +$('#udFl').value; if (chosen) chosen.floor = floor; drawElev(); drawUnits(); showSel(); udCalc(); };
+$('#udX').onclick = closeUd;
+ud.addEventListener('click', e => { if (e.target === ud) closeUd(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && ud.classList.contains('on')) closeUd(); });
+$('.udp').onclick = () => udU && openLb(udU.img, `${tower} блок · ${udU.k} загвар · 3 өрөө · ${udU.area} м²`);
+$('#udLoan').onclick = () => { closeUd(); area = udU.area; $('#down').value = $('#udDown').value; $('#term').value = $('#udTerm').value; $('#rate').value = udRate; $$('#areaP button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.a === area)); calc(); };
+$('#udBook').onclick = () => { closeUd(); $('#ftype').selectedIndex = 1; $('#funit').selectedIndex = 1 + AREAS.findIndex(u => u.area === udU.area); };
+$('#udCopy').onclick = () => {
+  const b = $('#udCopy'), t = `Хийморь Виста · ${tower} блок · ${udU.k} загвар · ${floor} давхар · 3 өрөө · ${udU.area} м². Сарын төлбөр (жишээ) ${$('#udMo').textContent}. vista.hotlist.mn`;
+  const done = ok => { b.textContent = ok ? 'Хуулсан ✓' : 'Хуулж чадсангүй'; setTimeout(() => b.textContent = 'Мэдээлэл хуулах', 1800); };
+  try { navigator.clipboard.writeText(t).then(() => done(1), () => done(0)); } catch (e) { done(0); }
+};
+$('#ppm').addEventListener('input', udCalc);
 
 /* ---------- timeline (real stages) ---------- */
 const steps = [['01', 'Суурь, хөрсний ажил'], ['02', 'Каркас, бүтээц'], ['03', 'Гадна фасад'], ['04', 'Дотоод засал'], ['05', 'Тохижилт, ашиглалт']];
@@ -880,8 +988,6 @@ const DAY = [244, 243, 239], DUSK = [16, 36, 38], SKY = [224, 231, 231], SKYN = 
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 function ui() {
   P = heroProgress();
-  const night = smooth(.36, .66, P);
-  $('#imNight').style.opacity = night;
   hint.style.opacity = P > .02 ? 0 : .8;
   pbar.style.height = P * 100 + '%';
   beats.forEach(b => b.classList.toggle('off', !(P >= +b.dataset.a && P < +b.dataset.b)));
@@ -891,14 +997,29 @@ function ui() {
   $('#side').classList.toggle('dark', inHero);
 }
 /* photo depth: scroll push-in + mouse / phone tilt, smoothed every frame */
+/* fly-through: dusk shot pushes in and dissolves into the same-angle day shot, which turns golden, then night */
 {
-  const media = $('#media'); let cx = 0, cy = 0, cs = 1;
-  const tickM = () => {
-    cx += (tilt.x - cx) * .06; cy += (tilt.y - cy) * .06; cs += ((1.06 + P * .22) - cs) * .08;
-    if (!reduce) media.style.transform = `perspective(1400px) rotateY(${cx * 4}deg) rotateX(${-cy * 3}deg) translate3d(${-cx * 28}px, ${-cy * 18}px, 0) scale(${cs})`;
-    requestAnimationFrame(tickM);
+  const media = $('#media'), ga = $('#ga'), gb = $('#gb'), imN = $('#imNight'), sun = $('#sun'), stars = $('#stars');
+  let cx = 0, cy = 0, sp = 0, last = -1, running = false;
+  const frame = () => {
+    cx += (tilt.x - cx) * .06; cy += (tilt.y - cy) * .06; sp += (P - sp) * (reduce ? 1 : .09);
+    const flyA = smooth(0, .34, sp), xf = smooth(.24, .38, sp), flyB = smooth(.26, .55, sp);
+    const night = smooth(.48, .82, sp), gold = smooth(.32, .46, sp) * (1 - smooth(.6, .82, sp));
+    if (!reduce) {
+      media.style.transform = `perspective(1400px) rotateY(${cx * 4}deg) rotateX(${-cy * 3}deg) translate3d(${-cx * 28}px, ${-cy * 18}px, 0)`;
+      const bA = smooth(.2, .36, sp) * 7, bB = (1 - smooth(.3, .44, sp)) * 7 * xf;
+      ga.style.transform = `scale(${1.06 + flyA * .5}) translateY(${flyA * 3}%)`;
+      ga.style.filter = bA > .2 ? `blur(${bA.toFixed(1)}px) brightness(${1 + flyA * .25})` : '';
+      gb.style.transform = `scale(${1.45 - flyB * .33 + smooth(.55, 1, sp) * .06}) rotate(${(1 - flyB) * -1.2}deg)`;
+      gb.style.filter = bB > .2 ? `blur(${bB.toFixed(1)}px)` : '';
+    }
+    gb.style.opacity = xf; ga.style.opacity = 1 - smooth(.3, .4, sp);
+    imN.style.opacity = night; sun.style.opacity = gold; stars.style.opacity = smooth(.72, .95, sp) * .9;
+    if (Math.abs(P - sp) > .0003 || Math.abs(tilt.x - cx) > .002 || Math.abs(tilt.y - cy) > .002) requestAnimationFrame(frame); else running = false;
   };
-  requestAnimationFrame(tickM);
+  const wake = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', wake, { passive: true }); addEventListener('pointermove', wake, { passive: true }); addEventListener('deviceorientation', wake);
+  wake();
 }
 addEventListener('scroll', ui, { passive: true });
 ui();

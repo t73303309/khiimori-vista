@@ -272,6 +272,7 @@ input[type=range]{width:100%;accent-color:var(--lime);height:30px}
 .count b{display:block;font:700 30px/1 Montserrat,sans-serif}
 .count span{font-size:12px;opacity:.7}
 .blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.sizes{display:grid;gap:8px;margin-top:14px}.sizes div{background:var(--card);border-radius:16px;padding:12px 14px}.sizes b{display:block;font-size:15px}.sizes span{font-size:14px;color:var(--mute)}
 .promo{background:#b9d3c9;color:#0e2224;position:relative;z-index:1}
 .promo .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-block:16px;font-size:15px}
 .promo b{font-size:16px}.promo span{position:relative;padding-left:16px}.promo span::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-radius:50%;background:#0e2224;transform:translateY(-50%)}
@@ -552,7 +553,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="sec" id="about"><div class="wrap">
   <div class="about">
     <div><span class="tag">Хотхоны тухай</span><h2 style="margin-top:16px">Сургууль хотхон дотроо, цэцэрлэг хаалганы дэргэд.</h2></div>
-    <p class="lead">Хийморь Виста бол Хан-Уул дүүргийн 20-р хороо, Мишээл Экспогийн баруун талд, Туул голын эрэг дагуу баригдаж буй 4 блоктой орон сууцны цогцолбор. Орон сууц, сургууль, цэцэрлэг, зогсоол, үйлчилгээг нэг хашаанд төлөвлөсөн. Давхартаа 5–6 айлтай, A блок 2 орцтой. C блокийн 1–3 давхарт оффис, 4 давхарт showroom. Хятадын хөрөнгө оруулалттай, барилгын ажил хурдтай явагдаж байна.</p>
+    <p class="lead">Хийморь Виста бол Хан-Уул дүүргийн 20-р хороо, Мишээл Экспогийн баруун талд, Туул голын эрэг дагуу баригдаж буй 4 блоктой орон сууцны цогцолбор. Орон сууц, сургууль, цэцэрлэг, зогсоол, үйлчилгээг нэг хашаанд төлөвлөсөн. A, C блокт 44, 55, 80 м²-ийн энгийн байр, B блокийн цамхагт 77–120 м²-ийн люкс байр. Давхартаа 5–6 айлтай, A блок 2 орцтой. C блокийн 1–3 давхарт оффис, 4 давхарт showroom. Хятадын хөрөнгө оруулалттай, барилгын ажил хурдтай явагдаж байна.</p>
   </div>
   <div class="perks" id="perks"></div>
 </div></section>
@@ -583,6 +584,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div class="tabs" role="group" aria-label="Блок"><button type="button" data-t="A" aria-pressed="true">A блок</button><button type="button" data-t="B" aria-pressed="false">B блок</button></div>
       <div class="tower"><img src="assets/tower.jpg" alt="Хийморь Виста цамхгийн фасад" loading="lazy"><svg id="elev" viewBox="0 0 420 800" role="group" aria-label="Давхрууд"></svg></div>
       <p class="note" style="margin-top:10px">Давхар дээр дарж сонгоно. Төлөвлөлт бүхий давхрууд: 3–11.</p>
+      <div class="sizes"><div><b>A, C блок</b><span>Энгийн байр · 44, 55, 80 м²</span></div><div><b>B блок · цамхаг</b><span>Люкс байр · 77–120 м² · 8 сая₮/м²-ээс</span></div></div>
     </div>
     <div>
       <div class="floorhead"><h3 id="fh">A блок · 7 давхар</h3><span id="fs" class="note" style="margin:0"></span></div>
@@ -812,7 +814,8 @@ $$('.tabs button').forEach(b => b.onclick = () => { tower = b.dataset.t; $$('.ta
 const AREAS = [...PLANS.A, ...PLANS.B].sort((a, b) => a.area - b.area);
 let area = 73.51, mode = 'bank';
 const ppmVal = () => +String($('#ppm').value).replace(/\D/g, '') || 0;
-$('#areaP').innerHTML = AREAS.map(u => `<button type="button" data-a="${u.area}" aria-pressed="${u.area === area}">${u.area} м²</button>`).join('');
+const PRESETS = [...new Set([44, 55, 80, ...AREAS.map(u => u.area), 120])].sort((a, b) => a - b).map(a => ({ area: a }));
+$('#areaP').innerHTML = PRESETS.map(u => `<button type="button" data-a="${u.area}" aria-pressed="${u.area === area}">${u.area} м²</button>`).join('');
 $('#funit').innerHTML += AREAS.map(u => `<option>3 өрөө · ${u.area} м²</option>`).join('');
 $$('#areaP button').forEach(b => b.onclick = () => { area = +b.dataset.a; $$('#areaP button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); });
 function calc() {

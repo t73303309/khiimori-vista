@@ -271,7 +271,12 @@ input[type=range]{width:100%;accent-color:var(--lime);height:30px}
 .count div{background:var(--brand);color:#fff;border-radius:18px;padding:14px 16px;min-width:86px;text-align:center}
 .count b{display:block;font:700 30px/1 Montserrat,sans-serif}
 .count span{font-size:12px;opacity:.7}
-.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:36px}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.promo{background:#b9d3c9;color:#0e2224;position:relative;z-index:1}
+.promo .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-block:16px;font-size:15px}
+.promo b{font-size:16px}.promo span{position:relative;padding-left:16px}.promo span::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-radius:50%;background:#0e2224;transform:translateY(-50%)}
+.promo .btn{margin-left:auto;min-height:40px}
+@media(max-width:600px){.promo .btn{margin-left:0}}
 .blk{background:var(--card);border-radius:22px;padding:22px}
 .blk .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .blk .row b{font:700 28px/1 Montserrat,sans-serif}
@@ -462,13 +467,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <ul class="udr" id="udR"></ul>
         <div class="udf"><label for="udFl">Давхар</label><select id="udFl"></select></div>
         <div class="udl">
-          <div class="udm"><span>Сарын төлбөр (жишээ)</span><b id="udMo">—</b><small id="udSum"></small></div>
+          <div class="udm"><span>Сарын төлбөр (эхлэх үнээр)</span><b id="udMo">—</b><small id="udSum"></small></div>
           <div class="field"><label for="udDown">Урьдчилгаа <output id="udDownO"></output></label><input type="range" id="udDown" min="10" max="70" step="5" value="30"></div>
           <div class="field"><label for="udTerm">Хугацаа <output id="udTermO"></output></label><input type="range" id="udTerm" min="5" max="30" step="1" value="20"></div>
           <div class="presets" id="udRate" role="group" aria-label="Жилийн хүү"><button type="button" data-r="6" aria-pressed="true">Хөнгөлөлттэй 6%</button><button type="button" data-r="12" aria-pressed="false">12%</button><button type="button" data-r="17" aria-pressed="false">Арилжааны 17%</button></div>
         </div>
         <div class="row"><a class="btn lime" href="#book" id="udBook">Үнэ, сул эсэхийг асуух</a><a class="btn line" href="#loan" id="udLoan">Дэлгэрэнгүй тооцоо</a><button type="button" class="btn line" id="udCopy">Мэдээлэл хуулах</button></div>
-        <p class="note">Үнэ 1 м² = <span id="udPpm"></span> жишээ үнээр. Өрөө тус бүрийн талбай, бодит үнийг борлуулалтын албанаас баталгаажуулна.</p>
+        <p class="note">1 м² = <span id="udPpm"></span> эхлэх үнээр, давхар, харагдацаас хамаарна. Өрөө тус бүрийн талбай, бодит үнийг борлуулалтын албанаас баталгаажуулна.</p>
       </div>
     </div>
   </div>
@@ -531,8 +536,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div><b>4 блок</b><span>A, B, C, D</span></div>
   <div><b>400</b><span>зогсоол · 267 нь дулаан</span></div>
   <div><b>640</b><span>хүүхдийн сургууль хотхон дотор</span></div>
-  <div><b>2027 · IV</b><span>ашиглалтад орох улирал</span></div>
+  <div><b>6.55 сая₮</b><span>1 м²-ийн эхлэх үнэ · урьдчилгаа 30%</span></div>
 </div></div>
+<div class="promo"><div class="wrap"><b>Шинэ жилийн урамшуулал</b><span>3–10% хөнгөлөлт</span><span>12/10–01/10 хооронд 30% хүртэл бартер сонсоно</span><a href="#book" class="btn lime">Нөхцөл асуух</a></div></div>
 
 <section class="reel" id="reel" aria-label="Хотхоны танилцуулга кино">
   <video id="reelV" muted loop playsinline preload="none" poster="assets/film-poster.jpg"><source src="assets/film.mp4" type="video/mp4"></video>
@@ -546,7 +552,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="sec" id="about"><div class="wrap">
   <div class="about">
     <div><span class="tag">Хотхоны тухай</span><h2 style="margin-top:16px">Сургууль хотхон дотроо, цэцэрлэг хаалганы дэргэд.</h2></div>
-    <p class="lead">Хийморь Виста бол Хан-Уул дүүргийн 20-р хороо, Мишээл Экспогийн баруун талд, Туул голын эрэг дагуу баригдаж буй 4 блоктой орон сууцны цогцолбор. Орон сууц, сургууль, цэцэрлэг, зогсоол, үйлчилгээг нэг хашаанд төлөвлөсөн.</p>
+    <p class="lead">Хийморь Виста бол Хан-Уул дүүргийн 20-р хороо, Мишээл Экспогийн баруун талд, Туул голын эрэг дагуу баригдаж буй 4 блоктой орон сууцны цогцолбор. Орон сууц, сургууль, цэцэрлэг, зогсоол, үйлчилгээг нэг хашаанд төлөвлөсөн. Давхартаа 5–6 айлтай, A блок 2 орцтой. C блокийн 1–3 давхарт оффис, 4 давхарт showroom. Хятадын хөрөнгө оруулалттай, барилгын ажил хурдтай явагдаж байна.</p>
   </div>
   <div class="perks" id="perks"></div>
 </div></section>
@@ -598,7 +604,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div class="modes" role="group" aria-label="Төлбөрийн хэлбэр"><button type="button" data-m="bank" aria-pressed="true">Банкны зээл</button><button type="button" data-m="lease" aria-pressed="false">Хувь лизинг</button></div>
       <div class="field"><label for="area">Талбай <output id="areaO"></output></label>
         <div class="presets" id="areaP"></div></div>
-      <div class="field"><label for="ppm">1 м²-ийн үнэ <output id="ppmO"></output></label><input class="money" id="ppm" inputmode="numeric" value="5000000"></div>
+      <div class="field"><label for="ppm">1 м²-ийн үнэ <output id="ppmO"></output></label><input class="money" id="ppm" inputmode="numeric" value="6550000"></div>
       <div class="field"><label for="down">Урьдчилгаа <output id="downO"></output></label><input type="range" id="down" min="10" max="70" step="5" value="30"></div>
       <div id="bankF">
         <div class="field"><label for="rate">Жилийн хүү <output id="rateO"></output></label><input type="range" id="rate" min="3" max="24" step="0.5" value="6"></div>
@@ -607,7 +613,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       </div>
       <div id="leaseF" hidden>
         <div class="field"><label for="months">Үлдэгдлийг хуваах хугацаа <output id="monthsO"></output></label><input type="range" id="months" min="3" max="24" step="1" value="12"></div>
-        <p class="lead" style="margin:0;font-size:15px">Барилгын компанид шууд хуваан төлөх хэлбэр. Нөхцөлийг борлуулалтын албанаас тодруулна.</p>
+        <p class="lead" style="margin:0;font-size:15px">30% урьдчилгаа төлөөд үлдэгдлийг ашиглалтад орох хүртэл (2027 оны IV эсвэл 2028 оны I улирал) барилгын компанид шууд хуваан төлнө.</p>
       </div>
     </div>
     <div class="res" aria-live="polite">
@@ -615,18 +621,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div class="bar2" aria-hidden="true"><i id="bD" style="background:#0e2224"></i><i id="bP" style="background:#0e222480"></i><i id="bI" style="background:#ffffffaa"></i></div>
       <dl id="dl"></dl>
       <div class="sched" id="sched"></div>
-      <p style="font-size:13px;opacity:.8">1 м²-ийн үнэ нь жишээ. Бодит үнэ, хувь лизингийн нөхцөлийг асууж оруулаарай. Хүү, урьдчилгааны шаардлагыг банк бүр өөрөөр тогтоодог.</p>
+      <p style="font-size:13px;opacity:.8">1 м²-ийн үнэ 6.55 сая₮-аас эхэлнэ, давхар, харагдацаас хамаарна. Люкс байр 8 сая₮-аас. Шинэ жилийн 3–10% урамшууллыг тооцоогүй. Хүү, урьдчилгааны шаардлагыг банк бүр өөрөөр тогтоодог.</p>
     </div>
   </div>
 </div></section>
 
 <section class="sec" id="build" style="padding-top:0"><div class="wrap">
   <div class="tl-top">
-    <div><span class="tag">Барилгын явц</span><h2 style="margin-top:16px">2027 оны IV улиралд ашиглалтад орно</h2></div>
+    <div><span class="tag">Барилгын явц</span><h2 style="margin-top:16px">A, C блокийн каркас дууссан</h2></div>
     <div class="count" id="count" aria-live="off"></div>
   </div>
+  <div class="blocks" id="blks"></div>
   <ol class="steps steps5" id="steps"></ol>
-  <p class="note">Тоолуур 2027 оны IV улирал эхлэх (10-р сарын 1) хүртэлх хугацааг харуулна. Одоогийн үе шат: каркас бүтээц.</p>
+  <p class="note">Ашиглалтад 2027 оны IV эсвэл 2028 оны I улиралд орно. Тоолуур 2027 оны 10-р сарын 1 хүртэлх хугацааг харуулна. Сургууль 2027 оны 10-р сараас хүүхэд авна.</p>
 </div></section>
 
 <section class="sec" id="loc" style="padding-top:0"><div class="wrap">
@@ -714,8 +721,8 @@ const rnd = s => { const x = Math.sin(s * 9301 + 49297) * 233280; return x - Mat
 /* ---------- perks (from khiimorivista.mn + FB page) ---------- */
 const icon = d => `<svg viewBox="0 0 34 34" fill="none" stroke="#0e2224" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const perks = [
-  ['Сургууль хотхон дотроо', '640 хүүхдийн бүрэн дунд сургууль. Хүүхэд гудамж давахгүй.', '<path d="M4 13 17 6l13 7-13 7-13-7Z"/><path d="M9 16v7c4 3 12 3 16 0v-7"/>', true],
-  ['Цэцэрлэг гэрийн дэргэд', '50 хүүхдийн цэцэрлэг. Өдөр өнжүүлэх, хүүхэд харах үйлчилгээ.', '<circle cx="17" cy="11" r="5"/><path d="M8 29c0-5 4-9 9-9s9 4 9 9"/>'],
+  ['Сургууль хотхон дотроо', '640 хүүхдийн 12 жилийн улсын сургууль, 2027 оны 10-р сараас хүүхэд авна. Таазны өндөр 3.9 м, шалны халаалттай, спорт заалтай, 2 орц гарцтай. Ойр орчимд 19-р сургууль (Яармаг) хүртэл өөр сургууль байхгүй.', '<path d="M4 13 17 6l13 7-13 7-13-7Z"/><path d="M9 16v7c4 3 12 3 16 0v-7"/>', true],
+  ['Цэцэрлэг гэрийн дэргэд', '5 давхар улсын цэцэрлэг хотхон дотроо. Өдөр өнжүүлэх, хүүхэд харах үйлчилгээ.', '<circle cx="17" cy="11" r="5"/><path d="M8 29c0-5 4-9 9-9s9 4 9 9"/>'],
   ['400 зогсоол', 'Гадна 133, дулаан хаалттай 267. Өвлийн өглөө машинаа цэвэрлэх шаардлагагүй.', '<rect x="5" y="8" width="24" height="18" rx="3"/><path d="M13 21v-8h4a3 3 0 0 1 0 6h-4"/>'],
   ['Ухаалаг хотхон', 'Smart хотхоны шийдэл, агааржуулалтын систем.', '<rect x="7" y="4" width="20" height="26" rx="4"/><circle cx="17" cy="20" r="4"/><path d="M13 10h8"/>'],
   ['Winter garden, ахмадын өргөө', 'Фитнес, номын сан, кофе шоп, үсчин гоо сайхан хотхон дотроо.', '<path d="M17 30V16"/><path d="M17 16c-6 0-9-4-9-10 6 0 9 4 9 10Z"/><path d="M17 20c5 0 8-3 8-8-5 0-8 3-8 8Z"/>'],
@@ -795,7 +802,7 @@ function showSel() {
   if (!chosen) { $('#sel').hidden = true; return; }
   $('#sel').hidden = false;
   $('#selT').textContent = `${chosen.id.replace('-', ' блок · ')} загвар · ${chosen.floor} давхар · ${chosen.area} м²`;
-  $('#selS').textContent = `Жишээ үнээр ≈ ${fmt(chosen.area * ppmVal())} · Дэлгэрэнгүйг харахын тулд төлөвлөлт дээр дарна уу`;
+  $('#selS').textContent = `Эхлэх үнээр ≈ ${fmt(chosen.area * ppmVal())} · Дэлгэрэнгүйг харахын тулд төлөвлөлт дээр дарна уу`;
 }
 $('#elev').addEventListener('click', e => { const f = e.target.dataset && e.target.dataset.f; if (f) { floor = +f; drawElev(); drawUnits(); } });
 $('#elev').addEventListener('keydown', e => { const f = e.target.dataset && e.target.dataset.f; if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); floor = +f; drawElev(); drawUnits(); } });
@@ -812,7 +819,7 @@ function calc() {
   const price = area * ppmVal();
   const dp = +$('#down').value / 100, rate = +$('#rate').value, yrs = +$('#term').value, months = +$('#months').value;
   const down = price * dp, P = price - down;
-  $('#areaO').textContent = `${area} м² · ${mln(price)}`; $('#ppmO').textContent = mln(ppmVal()) + ' (жишээ)';
+  $('#areaO').textContent = `${area} м² · ${mln(price)}`; $('#ppmO').textContent = mln(ppmVal()) + ' (эхлэх үнэ)';
   $('#downO').textContent = `${$('#down').value}% · ${mln(down)}`;
   $('#rateO').textContent = rate + '%'; $('#termO').textContent = yrs + ' жил'; $('#monthsO').textContent = months + ' сар';
   let mo, interest, rows;
@@ -882,8 +889,9 @@ $('#udCopy').onclick = () => {
 $('#ppm').addEventListener('input', udCalc);
 
 /* ---------- timeline (real stages) ---------- */
-const steps = [['01', 'Суурь, хөрсний ажил'], ['02', 'Каркас, бүтээц'], ['03', 'Гадна фасад'], ['04', 'Дотоод засал'], ['05', 'Тохижилт, ашиглалт']];
-const NOW = 1;
+const steps = [['01', 'Суурь, хөрсний ажил'], ['02', 'Каркас, бүтээц'], ['03', 'Дулаан, агааржуулалт'], ['04', 'Фасад, дотоод засал'], ['05', 'Тохижилт, ашиглалт']];
+const NOW = 2;
+$('#blks').innerHTML = [['A блок', 'Каркас дууссан', 'Дулаан, агааржуулалтын ажил явагдаж байна'], ['C блок', 'Каркас дууссан', 'Дулаан, агааржуулалтын ажил явагдаж байна'], ['B блок', 'Суурь дууссан', 'Каркасын ажил дараагийн шат']].map(([a, b, c]) => `<div class="blk"><div class="row"><b>${a}</b><span>${b}</span></div><p style="margin-top:10px">${c}</p></div>`).join('');
 $('#steps').innerHTML = steps.map(([d, t], i) => `<li class="${i < NOW ? 'done' : i === NOW ? 'done now' : ''}"><b>${d}${i === NOW ? ' · Одоо' : ''}</b><span>${t}</span></li>`).join('');
 const target = new Date(2027, 9, 1, 0);
 function tick() {

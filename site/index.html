@@ -83,6 +83,7 @@ button,input,select{font:inherit}
 .udx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#0e22240f;font-size:22px;cursor:pointer;z-index:2}
 .udg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
 .udp{margin:0;background:#fff;border-radius:20px;padding:12px;cursor:zoom-in}
+.udp.np{cursor:default;background:repeating-linear-gradient(45deg,#0e22240a 0 12px,#0e222405 12px 24px);min-height:260px;display:grid;place-content:center}
 .udp img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain}
 .udp figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
 .udi h3{font-size:clamp(24px,2.6vw,32px);margin:10px 0 14px}
@@ -272,6 +273,7 @@ input[type=range]{width:100%;accent-color:var(--lime);height:30px}
 .count b{display:block;font:700 30px/1 Montserrat,sans-serif}
 .count span{font-size:12px;opacity:.7}
 .blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.noplan{aspect-ratio:1/1;border-radius:10px;background:repeating-linear-gradient(45deg,#0e22240a 0 10px,#0e222405 10px 20px);display:grid;place-content:center;text-align:center}.noplan b{font-size:28px}.noplan span{font-size:13px;color:var(--mute)}
 .sizes{display:grid;gap:8px;margin-top:14px}.sizes div{background:var(--card);border-radius:16px;padding:12px 14px}.sizes b{display:block;font-size:15px}.sizes span{font-size:14px;color:var(--mute)}
 .promo{background:#b9d3c9;color:#0e2224;position:relative;z-index:1}
 .promo .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-block:16px;font-size:15px}
@@ -581,10 +583,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <h2 style="margin-top:16px">Блок, давхраа сонгоод төлөвлөлтөө хар.</h2>
   <div class="picker">
     <div>
-      <div class="tabs" role="group" aria-label="Блок"><button type="button" data-t="A" aria-pressed="true">A блок</button><button type="button" data-t="B" aria-pressed="false">B блок</button></div>
+      <div class="tabs" role="group" aria-label="Блок"><button type="button" data-t="A" aria-pressed="true">A блок</button><button type="button" data-t="B" aria-pressed="false">B блок · люкс</button><button type="button" data-t="C" aria-pressed="false">C блок</button></div>
       <div class="tower"><img src="assets/tower.jpg" alt="Хийморь Виста цамхгийн фасад" loading="lazy"><svg id="elev" viewBox="0 0 420 800" role="group" aria-label="Давхрууд"></svg></div>
       <p class="note" style="margin-top:10px">Давхар дээр дарж сонгоно. Төлөвлөлт бүхий давхрууд: 3–11.</p>
-      <div class="sizes"><div><b>A, C блок</b><span>Энгийн байр · 44, 55, 80 м²</span></div><div><b>B блок · цамхаг</b><span>Люкс байр · 77–120 м² · 8 сая₮/м²-ээс</span></div></div>
+      <div class="sizes"><div><b>A, C блок</b><span>Энгийн байр · 44, 55, 80 м²</span></div><div><b>B блок · цамхаг</b><span>Люкс байр · 77–120 м² · 8 сая₮/м²-ээс · 21–26 давхарт таазны өндөр 3.9 м</span></div></div>
     </div>
     <div>
       <div class="floorhead"><h3 id="fh">A блок · 7 давхар</h3><span id="fs" class="note" style="margin:0"></span></div>
@@ -723,7 +725,7 @@ const rnd = s => { const x = Math.sin(s * 9301 + 49297) * 233280; return x - Mat
 /* ---------- perks (from khiimorivista.mn + FB page) ---------- */
 const icon = d => `<svg viewBox="0 0 34 34" fill="none" stroke="#0e2224" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const perks = [
-  ['Сургууль хотхон дотроо', '640 хүүхдийн 12 жилийн улсын сургууль, 2027 оны 10-р сараас хүүхэд авна. Таазны өндөр 3.9 м, шалны халаалттай, спорт заалтай, 2 орц гарцтай. Ойр орчимд 19-р сургууль (Яармаг) хүртэл өөр сургууль байхгүй.', '<path d="M4 13 17 6l13 7-13 7-13-7Z"/><path d="M9 16v7c4 3 12 3 16 0v-7"/>', true],
+  ['Сургууль хотхон дотроо', '640 хүүхдийн 12 жилийн улсын сургууль, 2027 оны 10-р сараас хүүхэд авна. Шалны халаалттай, спорт заалтай, 2 орц гарцтай. Ойр орчимд 19-р сургууль (Яармаг) хүртэл өөр сургууль байхгүй.', '<path d="M4 13 17 6l13 7-13 7-13-7Z"/><path d="M9 16v7c4 3 12 3 16 0v-7"/>', true],
   ['Цэцэрлэг гэрийн дэргэд', '5 давхар улсын цэцэрлэг хотхон дотроо. Өдөр өнжүүлэх, хүүхэд харах үйлчилгээ.', '<circle cx="17" cy="11" r="5"/><path d="M8 29c0-5 4-9 9-9s9 4 9 9"/>'],
   ['400 зогсоол', 'Гадна 133, дулаан хаалттай 267. Өвлийн өглөө машинаа цэвэрлэх шаардлагагүй.', '<rect x="5" y="8" width="24" height="18" rx="3"/><path d="M13 21v-8h4a3 3 0 0 1 0 6h-4"/>'],
   ['Ухаалаг хотхон', 'Smart хотхоны шийдэл, агааржуулалтын систем.', '<rect x="7" y="4" width="20" height="26" rx="4"/><circle cx="17" cy="20" r="4"/><path d="M13 10h8"/>'],
@@ -765,12 +767,16 @@ gs.addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('#gNext').cl
 }
 
 /* ---------- units: real layouts ---------- */
+const STD = [{ k: '44', area: 44 }, { k: '55', area: 55 }, { k: '80', area: 80 }];
 const PLANS = {
-  A: [{ k: 'В', img: 'assets/plan-1.jpg', area: 73.51, plan: [[0,0,40,55],[40,0,30,55],[70,0,30,55],[0,55,60,45],[60,55,40,45]] },
-      { k: 'G', img: 'assets/plan-3.jpg', area: 91.02, plan: [[0,0,35,50],[35,0,35,50],[70,0,30,50],[0,50,55,50],[55,50,45,50]] },
-      { k: 'Е', img: 'assets/plan-4.jpg', area: 99.88, plan: [[0,0,32,48],[32,0,38,48],[70,0,30,48],[0,48,45,52],[45,48,30,52],[75,48,25,52]] }],
-  B: [{ k: 'С', img: 'assets/plan-2.jpg', area: 77.53, plan: [[0,0,38,52],[38,0,32,52],[70,0,30,52],[0,52,58,48],[58,52,42,48]] }]
+  A: STD, C: STD,
+  B: [{ k: 'В', img: 'assets/plan-1.jpg', area: 73.51, lux: 1 }, { k: 'С', img: 'assets/plan-2.jpg', area: 77.53, lux: 1 },
+      { k: 'G', img: 'assets/plan-3.jpg', area: 91.02, lux: 1 }, { k: 'Е', img: 'assets/plan-4.jpg', area: 99.88, lux: 1 }]
 };
+const LUX_PPM = 8000000;
+const ppmFor = u => u.lux ? Math.max(LUX_PPM, ppmVal()) : ppmVal();
+const nameOf = u => u.img ? `3 өрөө · ${u.k} загвар` : `Энгийн байр · ${u.area} м²`;
+const floorsOf = t => { const a = []; for (let f = 3; f <= (t === 'B' ? 26 : FLOORS[1]); f++) a.push(f); return a; };
 const FLOORS = [3, 11];
 let tower = 'A', floor = 7, chosen = null;
 function drawElev() {
@@ -783,18 +789,18 @@ function drawElev() {
   }
   svg.innerHTML = h;
 }
-function planImg(u) { return `<img src="${u.img}" alt="${u.k} загварын төлөвлөлт, ${u.area} м²" loading="lazy">`; }
+function planImg(u) { return u.img ? `<img src="${u.img}" alt="${u.k} загварын төлөвлөлт, ${u.area} м²" loading="lazy">` : `<div class="noplan"><b>${u.area} м²</b><span>План удахгүй</span></div>`; }
 function planSvg(p) {
   return `<svg viewBox="-2 -2 104 104" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${p.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#0e2224" stroke-width="2"/>`).join('')}</svg>`;
 }
 function drawUnits() {
   const list = PLANS[tower];
   $('#fh').textContent = `${tower} блок · ${floor} давхар`;
-  $('#fs').textContent = `${list.length} төлөвлөлт`;
+  $('#fs').textContent = list[0].img ? `${list.length} төлөвлөлт` : `${list.length} хэмжээ`;
   $('#unitList').innerHTML = list.map(u => { const id = `${tower}-${u.k}`; return `<button type="button" class="unit" data-id="${id}" aria-pressed="${!!chosen && chosen.id === id && chosen.floor === floor}">
-    <div class="top"><span>3 өрөө · ${u.k} загвар</span><span class="st ok">${tower} блок</span></div>
+    <div class="top"><span>${u.img ? '3 өрөө · ' + u.k + ' загвар' : 'Энгийн байр'}</span><span class="st ok">${u.lux ? 'Люкс' : tower + ' блок'}</span></div>
     ${planImg(u)}
-    <div class="nums"><b>${u.area} м²</b><span>≈ ${mln(u.area * ppmVal())}</span></div></button>`; }).join('');
+    <div class="nums"><b>${u.area} м²</b><span>≈ ${mln(u.area * ppmFor(u))}</span></div></button>`; }).join('');
   $$('#unitList .unit').forEach(b => b.onclick = () => {
     const u = list.find(x => `${tower}-${x.k}` === b.dataset.id);
     chosen = { id: b.dataset.id, floor, ...u }; showSel(); drawUnits(); openUd(u);
@@ -803,20 +809,20 @@ function drawUnits() {
 function showSel() {
   if (!chosen) { $('#sel').hidden = true; return; }
   $('#sel').hidden = false;
-  $('#selT').textContent = `${chosen.id.replace('-', ' блок · ')} загвар · ${chosen.floor} давхар · ${chosen.area} м²`;
-  $('#selS').textContent = `Эхлэх үнээр ≈ ${fmt(chosen.area * ppmVal())} · Дэлгэрэнгүйг харахын тулд төлөвлөлт дээр дарна уу`;
+  $('#selT').textContent = `${chosen.id.split('-')[0]} блок · ${nameOf(chosen)} · ${chosen.floor} давхар`;
+  $('#selS').textContent = `Эхлэх үнээр ≈ ${fmt(chosen.area * ppmFor(chosen))} · Дэлгэрэнгүйг харахын тулд карт дээр дарна уу`;
 }
 $('#elev').addEventListener('click', e => { const f = e.target.dataset && e.target.dataset.f; if (f) { floor = +f; drawElev(); drawUnits(); } });
 $('#elev').addEventListener('keydown', e => { const f = e.target.dataset && e.target.dataset.f; if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); floor = +f; drawElev(); drawUnits(); } });
 $$('.tabs button').forEach(b => b.onclick = () => { tower = b.dataset.t; $$('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawElev(); drawUnits(); });
 
 /* ---------- loan ---------- */
-const AREAS = [...PLANS.A, ...PLANS.B].sort((a, b) => a.area - b.area);
+const AREAS = [...STD, ...PLANS.B].sort((a, b) => a.area - b.area);
 let area = 73.51, mode = 'bank';
 const ppmVal = () => +String($('#ppm').value).replace(/\D/g, '') || 0;
 const PRESETS = [...new Set([44, 55, 80, ...AREAS.map(u => u.area), 120])].sort((a, b) => a - b).map(a => ({ area: a }));
 $('#areaP').innerHTML = PRESETS.map(u => `<button type="button" data-a="${u.area}" aria-pressed="${u.area === area}">${u.area} м²</button>`).join('');
-$('#funit').innerHTML += AREAS.map(u => `<option>3 өрөө · ${u.area} м²</option>`).join('');
+$('#funit').innerHTML += AREAS.map(u => `<option>${u.lux ? 'B блок люкс' : 'A/C блок'} · ${u.area} м²</option>`).join('');
 $$('#areaP button').forEach(b => b.onclick = () => { area = +b.dataset.a; $$('#areaP button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); });
 function calc() {
   const price = area * ppmVal();
@@ -854,26 +860,28 @@ drawElev(); drawUnits(); calc();
 const ROOMS = ['Зочны өрөө, гал тогоо', '2 унтлагын өрөө', '2 ариун цэврийн өрөө', 'Тагт', 'Хонгил, шүүгээ', 'Цонх 2 талдаа'];
 let udU = null, udRate = 6;
 const ud = $('#ud');
-for (let f = FLOORS[0]; f <= FLOORS[1]; f++) $('#udFl').insertAdjacentHTML('beforeend', `<option value="${f}">${f} давхар</option>`);
 function openUd(u) {
   udU = u; lastFocus = document.activeElement;
-  $('#udI').src = u.img; $('#udI').alt = `${u.k} загварын төлөвлөлт, ${u.area} м²`;
-  $('#udTag').textContent = `${tower} блок · ${u.k} загвар`;
-  $('#udT').textContent = `3 өрөө · ${u.area} м²`;
+  const fig = $('.udp');
+  if (u.img) { $('#udI').src = u.img; $('#udI').alt = `${u.k} загварын төлөвлөлт, ${u.area} м²`; fig.querySelector('figcaption').textContent = 'Дээр нь дарж томоор харна'; $('#udI').hidden = false; fig.classList.remove('np'); }
+  else { $('#udI').hidden = true; $('#udI').removeAttribute('src'); fig.classList.add('np'); fig.querySelector('figcaption').textContent = `${u.area} м² · План удахгүй нэмэгдэнэ`; }
+  $('#udTag').textContent = u.lux ? `B блок · люкс цамхаг · ${u.k} загвар` : `${tower} блок · энгийн байр`;
+  $('#udT').textContent = u.img ? `3 өрөө · ${u.area} м²` : `${u.area} м²`;
+  $('#udFl').innerHTML = floorsOf(tower).map(f => `<option value="${f}">${f} давхар${tower === 'B' && f >= 21 ? ' · 3.9 м тааз' : ''}</option>`).join('');
   $('#udFl').value = floor;
-  $('#udR').innerHTML = ROOMS.slice(0, 4).map(r => `<li>${r}</li>`).join('');
+  $('#udR').innerHTML = (u.img ? ROOMS.slice(0, 4) : ['Өрөөний задаргаа, планыг борлуулалтаас авна']).concat(tower === 'B' ? ['21–26 давхарт таазны өндөр 3.9 м'] : []).map(r => `<li>${r}</li>`).join('');
   udCalc(); ud.classList.add('on'); document.body.classList.add('locked'); setTimeout(() => $('#udX').focus(), 60);
 }
 function closeUd() { ud.classList.remove('on'); if (!gated) document.body.classList.remove('locked'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
 function udCalc() {
   if (!udU) return;
-  const price = udU.area * ppmVal(), dp = +$('#udDown').value / 100, yrs = +$('#udTerm').value;
+  const price = udU.area * ppmFor(udU), dp = +$('#udDown').value / 100, yrs = +$('#udTerm').value;
   const P0 = price * (1 - dp), r = udRate / 1200, n = yrs * 12, mo = r ? P0 * r / (1 - Math.pow(1 + r, -n)) : P0 / n;
   $('#udK').innerHTML = [[mln(price), 'Байрны үнэ'], [mln(price * dp), 'Урьдчилгаа'], [floor + '', 'Давхар']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
   $('#udMo').textContent = fmt(mo);
   $('#udSum').textContent = `${udRate}% · ${yrs} жил · зээл ${mln(P0)}`;
   $('#udDownO').textContent = `${$('#udDown').value}%`; $('#udTermO').textContent = `${yrs} жил`;
-  $('#udPpm').textContent = mln(ppmVal());
+  $('#udPpm').textContent = fmt(ppmFor(udU));
 }
 ['#udDown', '#udTerm'].forEach(id => $(id).addEventListener('input', udCalc));
 $$('#udRate button').forEach(b => b.onclick = () => { udRate = +b.dataset.r; $$('#udRate button').forEach(x => x.setAttribute('aria-pressed', x === b)); udCalc(); });
@@ -881,11 +889,11 @@ $('#udFl').onchange = () => { floor = +$('#udFl').value; if (chosen) chosen.floo
 $('#udX').onclick = closeUd;
 ud.addEventListener('click', e => { if (e.target === ud) closeUd(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && ud.classList.contains('on')) closeUd(); });
-$('.udp').onclick = () => udU && openLb(udU.img, `${tower} блок · ${udU.k} загвар · 3 өрөө · ${udU.area} м²`);
+$('.udp').onclick = () => udU && udU.img && openLb(udU.img, `${tower} блок · ${nameOf(udU)}`);
 $('#udLoan').onclick = () => { closeUd(); area = udU.area; $('#down').value = $('#udDown').value; $('#term').value = $('#udTerm').value; $('#rate').value = udRate; $$('#areaP button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.a === area)); calc(); };
 $('#udBook').onclick = () => { closeUd(); $('#ftype').selectedIndex = 1; $('#funit').selectedIndex = 1 + AREAS.findIndex(u => u.area === udU.area); };
 $('#udCopy').onclick = () => {
-  const b = $('#udCopy'), t = `Хийморь Виста · ${tower} блок · ${udU.k} загвар · ${floor} давхар · 3 өрөө · ${udU.area} м². Сарын төлбөр (жишээ) ${$('#udMo').textContent}. vista.hotlist.mn`;
+  const b = $('#udCopy'), t = `Хийморь Виста · ${tower} блок · ${nameOf(udU)} · ${floor} давхар. Сарын төлбөр (эхлэх үнээр) ${$('#udMo').textContent}. vista.hotlist.mn`;
   const done = ok => { b.textContent = ok ? 'Хуулсан ✓' : 'Хуулж чадсангүй'; setTimeout(() => b.textContent = 'Мэдээлэл хуулах', 1800); };
   try { navigator.clipboard.writeText(t).then(() => done(1), () => done(0)); } catch (e) { done(0); }
 };
